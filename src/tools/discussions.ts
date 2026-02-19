@@ -2,11 +2,14 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { CanvasApi, toolHandler } from "../canvas-api.js";
 
+const outputSchema = { result: z.any().describe("Canvas API response") };
+
 export function registerDiscussionTools(server: McpServer, api: CanvasApi) {
   server.registerTool(
     "list_announcements",
     {
       description: "List announcements for a course",
+      outputSchema,
       inputSchema: {
         course_id: z.number().describe("The Canvas course ID"),
       },
@@ -26,6 +29,7 @@ export function registerDiscussionTools(server: McpServer, api: CanvasApi) {
     "list_discussions",
     {
       description: "List discussion topics for a course",
+      outputSchema,
       inputSchema: {
         course_id: z.number().describe("The Canvas course ID"),
       },
@@ -42,6 +46,7 @@ export function registerDiscussionTools(server: McpServer, api: CanvasApi) {
     "get_discussion",
     {
       description: "Get a discussion topic with all its entries and replies",
+      outputSchema,
       inputSchema: {
         course_id: z.number().describe("The Canvas course ID"),
         topic_id: z.number().describe("The discussion topic ID"),
@@ -59,6 +64,7 @@ export function registerDiscussionTools(server: McpServer, api: CanvasApi) {
     "post_discussion",
     {
       description: "Post a reply to a discussion topic",
+      outputSchema,
       inputSchema: {
         course_id: z.number().describe("The Canvas course ID"),
         topic_id: z.number().describe("The discussion topic ID"),

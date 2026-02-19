@@ -2,11 +2,14 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { CanvasApi, toolHandler } from "../canvas-api.js";
 
+const outputSchema = { result: z.any().describe("Canvas API response") };
+
 export function registerCourseTools(server: McpServer, api: CanvasApi) {
   server.registerTool(
     "list_courses",
     {
       description: "List all courses the student is enrolled in",
+      outputSchema,
       inputSchema: {
         enrollment_state: z
           .enum(["active", "completed", "all"])
@@ -30,6 +33,7 @@ export function registerCourseTools(server: McpServer, api: CanvasApi) {
     "get_course",
     {
       description: "Get details of a specific course including syllabus",
+      outputSchema,
       inputSchema: {
         course_id: z.number().describe("The Canvas course ID"),
       },

@@ -2,11 +2,14 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { CanvasApi, toolHandler } from "../canvas-api.js";
 
+const outputSchema = { result: z.any().describe("Canvas API response") };
+
 export function registerCalendarTools(server: McpServer, api: CanvasApi) {
   server.registerTool(
     "get_upcoming",
     {
       description: "Get upcoming events and assignments for the next N days",
+      outputSchema,
       inputSchema: {
         days: z
           .number()
@@ -22,6 +25,7 @@ export function registerCalendarTools(server: McpServer, api: CanvasApi) {
     "get_todo",
     {
       description: "Get your Canvas to-do items (things that need attention)",
+      outputSchema,
     },
     async () => toolHandler(() => api.fetch("/users/self/todo")),
   );
@@ -30,6 +34,7 @@ export function registerCalendarTools(server: McpServer, api: CanvasApi) {
     "get_calendar",
     {
       description: "Get calendar events for a date range",
+      outputSchema,
       inputSchema: {
         start_date: z.string().describe("Start date (YYYY-MM-DD format)"),
         end_date: z.string().describe("End date (YYYY-MM-DD format)"),

@@ -2,11 +2,14 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { CanvasApi, toolHandler } from "../canvas-api.js";
 
+const outputSchema = { result: z.any().describe("Canvas API response") };
+
 export function registerAssignmentTools(server: McpServer, api: CanvasApi) {
   server.registerTool(
     "list_assignments",
     {
       description: "List assignments for a course",
+      outputSchema,
       inputSchema: {
         course_id: z.number().describe("The Canvas course ID"),
         bucket: z
@@ -40,6 +43,7 @@ export function registerAssignmentTools(server: McpServer, api: CanvasApi) {
     "get_assignment",
     {
       description: "Get details of a specific assignment",
+      outputSchema,
       inputSchema: {
         course_id: z.number().describe("The Canvas course ID"),
         assignment_id: z.number().describe("The assignment ID"),
@@ -58,6 +62,7 @@ export function registerAssignmentTools(server: McpServer, api: CanvasApi) {
     "submit_assignment",
     {
       description: "Submit an assignment (text entry or URL)",
+      outputSchema,
       inputSchema: {
         course_id: z.number().describe("The Canvas course ID"),
         assignment_id: z.number().describe("The assignment ID"),

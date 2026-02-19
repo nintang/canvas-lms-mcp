@@ -67,10 +67,17 @@ export class CanvasApi {
 
 export function toolHandler<T>(
   fn: () => Promise<T>,
-): Promise<{ content: Array<{ type: "text"; text: string }>; isError?: boolean }> {
+): Promise<{
+  content: Array<{ type: "text"; text: string }>;
+  structuredContent?: Record<string, unknown>;
+  isError?: boolean;
+}> {
   return fn()
     .then((data) => ({
       content: [{ type: "text" as const, text: JSON.stringify(data, null, 2) }],
+      structuredContent: (
+        Array.isArray(data) ? { items: data } : data
+      ) as Record<string, unknown>,
     }))
     .catch((error) => ({
       content: [

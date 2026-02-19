@@ -2,11 +2,14 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { CanvasApi, toolHandler } from "../canvas-api.js";
 
+const outputSchema = { result: z.any().describe("Canvas API response") };
+
 export function registerGradeTools(server: McpServer, api: CanvasApi) {
   server.registerTool(
     "get_grades",
     {
       description: "Get grades summary for a course (current score, final score, letter grade)",
+      outputSchema,
       inputSchema: {
         course_id: z.number().describe("The Canvas course ID"),
       },
@@ -23,6 +26,7 @@ export function registerGradeTools(server: McpServer, api: CanvasApi) {
     "get_submissions",
     {
       description: "Get your submissions and grades for a course",
+      outputSchema,
       inputSchema: {
         course_id: z.number().describe("The Canvas course ID"),
       },
@@ -43,6 +47,7 @@ export function registerGradeTools(server: McpServer, api: CanvasApi) {
     "get_missing_assignments",
     {
       description: "Get all missing/past-due assignments across all courses",
+      outputSchema,
     },
     async () =>
       toolHandler(() =>
