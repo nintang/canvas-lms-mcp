@@ -77,6 +77,33 @@ npm test         # Run test suite
 npm run deploy   # Deploy to Cloudflare Workers
 ```
 
+### Error alerts
+
+The Worker now exposes a health endpoint at `/health` and can send an alert when it hits an unexpected internal error.
+
+Set a webhook destination before deploying:
+
+```bash
+npx wrangler secret put ERROR_ALERT_WEBHOOK_URL
+```
+
+Recommended destinations:
+- Slack incoming webhook
+- Discord webhook
+- A webhook-to-email service if you want email notifications
+
+Optional runtime variable:
+
+```bash
+npx wrangler deploy --var ENVIRONMENT:production
+```
+
+Example health check:
+
+```bash
+curl https://canvas-mcp.workers.dev/health
+```
+
 ### Testing locally
 
 ```bash
